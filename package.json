@@ -1,0 +1,12 @@
+{
+  "name": "jumby-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node scripts/validate-skills.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}
