@@ -36,7 +36,7 @@ To install just one skill, replace the glob with the skill folder you want (for 
 | [jumby-phaser-development](skills/jumby-phaser-development/SKILL.md) | Integrate Phaser scenes, loading, and lifecycle. |
 | [jumby-pixi-development](skills/jumby-pixi-development/SKILL.md) | Integrate PixiJS rendering, assets, and ticker behavior. |
 
-The guides follow the Jumby PRD and v1 architecture. Example SDK APIs, config values, and template options may differ by release. Follow the installed SDK's type definitions and documentation and the CLI's help output when implementing a game.
+The guides use the [v1 `@jumby/game-sdk` contract](https://github.com/Jumby-Games/jumby-sdk/tree/main/packages/game-sdk) and the Jumby player shell. For project config and template options, follow the generated config and the installed CLI's help output.
 
 ## Contributing
 
