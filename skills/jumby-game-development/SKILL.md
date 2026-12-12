@@ -27,8 +27,9 @@ description: Create a browser game for Jumby or adapt an existing game to the Ju
    }
    ```
 
-   Use the generated config and the SDK version actually installed, not the example values as defaults. The config slug does not substitute for the runtime game ID.
+   Use the generated config and keep the installed SDK on the supported v1 range declared there. The config slug does not substitute for the assigned runtime game ID.
 
 4. Keep game logic separate from rendering and player-shell communication. For engine details, use `jumby-vanilla-dom-development`, `jumby-react-development`, `jumby-phaser-development`, or `jumby-pixi-development`. The SDK core is engine-agnostic.
 5. Build for the embedded browser player. Bundle game assets or use runtime-compatible URLs; check asset resolution beneath a versioned URL prefix rather than assuming the web root. Do not depend on the parent page's DOM, auth cookies, or privileged credentials. Test keyboard focus, touch controls, iframe resizing, and audio after user interaction.
-6. Integrate the SDK and lifecycle using `jumby-sdk-integration` before treating the project as publishable. Play through the game with `jumby dev`, produce the actual browser artifact with `jumby build`, and run `jumby validate` against the project and output. Follow `jumby-game-validation` for runtime checks and `jumby-game-publishing` when asked to release.
+6. In browser bootstrap, use `import { jumby } from "@jumby/game-sdk"` and `await jumby.initialize({ gameId })`. Call `jumby.ready()` when playable, `jumby.start()` on the first round, and `jumby.restart()` after `jumby.over()` when starting another. Wire shell pause/resume and mute without echoing events. See `jumby-sdk-integration` for the full state machine and callbacks.
+7. Keep the game playable in standalone mode and without optional shell services. Use `jumby.save` for explicit versioned progress and `jumby.economy` for currency and inventory if needed; use `jumby.ads` rather than bundling any ad network. Play through with `jumby dev`, produce the browser artifact with `jumby build`, and run `jumby validate`. Follow `jumby-game-validation` for standalone and shell checks and `jumby-game-publishing` when asked to release.
