@@ -51,6 +51,8 @@ Loading has a separate cycle: after initialization call `jumby.loadingStart()`, 
 
 Initialize first and check method capabilities with `jumby.hasCapability(name)` when a UI action depends on the shell. High-level modules fail open for unavailable features; unexpected errors (such as invalid data or rejected operations) can still surface. Handle them without breaking core gameplay.
 
+For rooms, invites, and host-authoritative gameplay with `jumby.multiplayer`, use `jumby-multiplayer`.
+
 ### Saves and economy
 
 - Use `await jumby.save.get(key)` (missing keys return `undefined`), `set(key, value)`, `delete(key)`, and `getAll()`. Save JSON values explicitly. The SDK never monkey-patches `localStorage` or IndexedDB. The cap is 1 MB (1,000,000 gzip bytes per serialized value).

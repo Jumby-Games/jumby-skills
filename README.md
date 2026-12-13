@@ -29,6 +29,7 @@ To install just one skill, replace the glob with the skill folder you want (for 
 | [jumby-game-development](skills/jumby-game-development/SKILL.md) | Scaffold or adapt a browser game, configure its build, and choose a renderer. |
 | [jumby-sdk-integration](skills/jumby-sdk-integration/SKILL.md) | Integrate `@jumby/game-sdk`, the runtime handshake, and game lifecycle. |
 | [jumby-loading-and-splash](skills/jumby-loading-and-splash/SKILL.md) | Report load progress, configure the platform splash, and hand off to a custom loader. |
+| [jumby-multiplayer](skills/jumby-multiplayer/SKILL.md) | Build multiplayer rooms, invite players, handle host failover, and test in two tabs. |
 | [jumby-cli-usage](skills/jumby-cli-usage/SKILL.md) | Use `@jumby/cli` to init, develop, validate, build, and publish. |
 | [jumby-game-validation](skills/jumby-game-validation/SKILL.md) | Debug build, asset, and player compatibility issues before release. |
 | [jumby-game-publishing](skills/jumby-game-publishing/SKILL.md) | Authenticate, release a validated game, and interpret publish status. |
