@@ -10,6 +10,13 @@ description: Diagnose and validate a Jumby game's configuration, browser build, 
 3. Exercise the artifact in the Jumby player shell or a compatible test shell. Verify `jumby.mode === "shell"` with the assigned game ID and trusted shell origin. Drive `ready()` → `start()` → optional game-reported `pause()` / `resume()` → `over()` → `restart()` without an extra `start()`. Check shell pause/resume and mute actually stop/resume gameplay and toggle audio, with no echoed lifecycle events. Verify Space, Arrow, and wheel scroll lock while retaining form key handling and modifier zoom. A green build or standalone tab cannot prove any of these shell behaviors.
 4. For used optional features, test both supported and unavailable capabilities. Check missing save keys, migration on read, and persistence where storage is available (an in-memory fallback cannot survive reload). Exercise an anonymous session and a signed-in session for remote saves and leaderboard submission/rank. Check that a declined or unavailable rewarded ad gives no reward and leaves the round playable. Verify shell share links and parameters through the SDK, not by reading the parent URL.
 
+## Hosted player checks
+
+- **Splash:** If using `jumby.config.json`, check the theme with `jumby validate` and confirm the hosted game record reflects it after `jumby publish` (a dry run does not sync). Throttle startup. In platform mode the indicator follows fractions reported before `ready()`; `loadingFinished()` alone must not dismiss it. In custom mode verify the matching backdrop fades to an already-painted inline loader, without a blank frame or scrollbars. Check repeated progress, a later load cycle, and the startup error path.
+- **Headless leaderboard:** Open the game's own board on desktop and touch; the shell has no sidebar. Verify guest top scores, signed-in score submission/rank, and empty, unavailable, and failure states. Use consistent board IDs and period keys.
+- **Rewarded ad:** From running or results, exercise completion and skip, especially on touch. Verify only completion grants the reward, only once. Check shell pause/mute and restoration, including when audio was already muted; ensure an unavailable or repeated request cannot block normal play.
+- **Mobile:** Check a phone in portrait and landscape and enter/exit fullscreen. The game should fill the available stage with no document overflow or clipped controls. Ordinary shell Pause is hidden in the mobile game view; don't rely on it. Exercise touch gameplay, mute, and the ad flow even when the pause button is absent.
+
 | Symptom | Check first |
 | --- | --- |
 | Build exits before creating output | The first compiler or bundler error, project dependencies, and the configured build command. |

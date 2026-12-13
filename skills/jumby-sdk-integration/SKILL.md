@@ -35,7 +35,7 @@ Report once per transition, never every frame or render. The strict state machin
 
 | SDK call | Allowed transition |
 | --- | --- |
-| `jumby.ready()` | Loading → ready, once after initialization and actual readiness |
+| `jumby.ready()` | Loading → ready, once after initialization; call when playable for a platform splash or once a custom loader can take over |
 | `jumby.start()` | Ready → running, on the first round |
 | `jumby.pause()` | Running → paused, for a game-initiated pause |
 | `jumby.resume()` | Paused → running, for a game-initiated resume |
@@ -44,6 +44,8 @@ Report once per transition, never every frame or render. The strict state machin
 | `jumby.error({ code, message })` | Any initialized state; SDK state stays unchanged, but the player shell enters its error state |
 
 `jumby.report({ type: "game.start" })` and other typed `game.*` events are the equivalent lower-level reporting API. Don't report an unavailable optional feature as a fatal game error.
+
+Loading has a separate cycle: after initialization call `jumby.loadingStart()`, report finite fractions with `jumby.loadingProgress(progress)` from 0 to 1 as work completes, and call `jumby.loadingFinished()`. Progress can repeat within an active cycle; overlapping cycles and progress or finish without a start are invalid. These calls work before or after `ready()` and between levels without changing the run state. Only `ready()` dismisses the initial splash. See `jumby-loading-and-splash` for the custom-loader handoff.
 
 ## Optional features
 
@@ -61,9 +63,13 @@ Initialize first and check method capabilities with `jumby.hasCapability(name)` 
 | Module | v1 API and fallback |
 | --- | --- |
 | Analytics | `jumby.analytics.track(name, properties?)`; `levelStart(level, properties?)`, `levelComplete(level, properties?)`, `levelFail(level, properties?)`, `currencyChange(currency, delta, properties?)`, `itemUsed(itemId, properties?)`. Send progression events once; missing analytics is a no-op. |
-| Ads | `jumby.ads.isAvailable(kind?)` uses `"commercial"` or `"rewarded"`; it indicates capability, not that an ad will play. Use `showCommercial({ onStart }?)` or `showRewarded({ placement, onStart }?)` (options and keys are optional). The shell owns delivery and cooldown. `onStart` runs only on shell acknowledgement; rely on shell pause/resume instead of pre-pausing the SDK lifecycle. Continue if `completed` is false and grant rewards only when it is true. Never embed an ad network, ad scripts, or ad credentials in a game. |
+| Ads | `jumby.ads.isAvailable(kind?)` uses `"commercial"` or `"rewarded"`; it indicates capability, not that an ad will play. Use `showCommercial({ onStart }?)` or `showRewarded({ placement, onStart }?)` (options and keys are optional). `onStart` runs only on shell acknowledgement. The shell owns delivery; never embed an ad network, ad scripts, or ad credentials in a game. |
 | Player | `await jumby.player.getProfile()` returns only `{ playerId, displayName, avatarUrl }` or `null`. Treat `playerId` as opaque and per-game, not a cross-game identity. `await jumby.player.login()` returns false if unavailable or cancelled; successful new sign-in reloads the game. Keep anonymous play working. |
 | Share | `await jumby.share.createUrl(params?)` takes a string-to-string record; `getParam(name)` reads a value. Use share parameters as untrusted input. These methods use the player page in shell mode or current page in standalone, and return `null` if unavailable in an embed. |
 | Leaderboards | Gate actions with `hasCapability("leaderboards.submitScore")`, `hasCapability("leaderboards.getTopScores")`, or `hasCapability("leaderboards.getPlayerRank")`. Calls are `jumby.leaderboards.submitScore(id, score, periodKey?)`, `getTopScores(id, { periodKey, limit }?)`, and `getPlayerRank(id, periodKey?)`; unavailable calls return `false`, `[]`, and `null` respectively. In the player shell, score submission and player rank require sign-in; top scores can be read anonymously. |
+
+**Rewarded ads.** Offer a voluntary reward action in the game while running or after `jumby.over()`; the hosted shell declines other phases and concurrent breaks. Disable repeat clicks while awaiting `jumby.ads.showRewarded()`. Keep the current run or results screen in place and handle shell pause/resume and mute without calling lifecycle methods back from the listeners. Grant the promised reward exactly once only when the returned `completed` is true. If skipped, unavailable, or failed, restore the UI without granting anything or blocking ordinary play. Test both completion and skip; the current hosted shell serves a Jumby house promo for rewarded requests.
+
+**Headless leaderboards.** The player shell has no leaderboard sidebar. Render the board inside the game, including rank, display name, score, and unavailable, empty, and loading states. Use one stable board ID and the same period for submit, top scores, and player rank. Hosted runtime period keys are `"all"` (default), `"daily"`, and `"weekly"`; these are not the CLI schema's period enum. The hosted service creates boards on first score, ranks higher scores first, and keeps the player's best. Scores are client-reported; don't use them to award trusted prizes.
 
 Use `jumby-game-validation` to test standalone fallbacks and the actual player-shell handshake, controls, and lifecycle on the production artifact. See the [v1 SDK documentation](https://github.com/Jumby-Games/jumby-sdk/tree/main/packages/game-sdk) for the public contract.
