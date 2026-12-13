@@ -22,7 +22,7 @@ For a 2–8 player game, pass the intended seat count explicitly and enforce you
 
 After a room call succeeds, show `room.shareUrl` as the copyable invite and `room.code` for manual entry. Read invites with `await jumby.share.getParam("room")` and pass the returned code to `joinRoom(code)`. Don't pass the whole invite URL or construct the hosted invite from the iframe's URL.
 
-In the shell, gate each action with its corresponding capability, such as `jumby.hasCapability("multiplayer.quickMatch")`. Missing capabilities can return `null` for room entry or `[]` for discovery. Also catch rejected requests (for example, room full, locked, not found, or transport unavailable), show a recovery action, and leave solo play usable. Verify hosted discovery with a nonempty public lobby before relying on it: the referenced Core implementation returns listing IDs as `roomId`, while the SDK expects `id` and a `metadata` object. Keep code invites and quick match available if discovery fails.
+In the shell, gate each action with its corresponding capability, such as `jumby.hasCapability("multiplayer.quickMatch")`. Missing capabilities can return `null` for room entry or `[]` for discovery. Also catch rejected requests (for example, room full, locked, not found, or transport unavailable), show a recovery action, and leave solo play usable.
 
 ## Run the simulation on the host client
 
