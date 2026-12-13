@@ -13,7 +13,7 @@ Loading is independent of run state. Finishing does not dismiss the shell splash
 
 ## Set splash metadata
 
-Set `splash` on the game record with the authenticated creator API (`PATCH /v1/games/:gameId`), not in `jumby.config.json`:
+Add the optional top-level `splash` object to `jumby.config.json` when using a CLI release that supports splash metadata. `jumby validate` checks the object, and `jumby publish` (without `--dry-run`) syncs it to the game record via `PATCH /v1/games/:id`. To update the same game record outside a release, send this object with an authenticated creator PATCH:
 
 ```json
 {
@@ -26,7 +26,9 @@ Set `splash` on the game record with the authenticated creator API (`PATCH /v1/g
 }
 ```
 
-All fields are optional; colors must be six-digit hex values. Platform mode is the default. It shows the game title, cover when available and enabled (`showCover` defaults to true), and a loading indicator. Drive that indicator with the loading hooks and call `ready()` when the game is playable.
+All fields are optional, but unknown keys are rejected. `mode` is `"platform"` or `"custom"`, colors must be six-digit hex strings prefixed by `#` (normalized to lowercase), and `showCover` is a boolean. If you edit the game record directly, keep the project's splash object in sync: publishing a configured `splash` replaces the stored theme, while omitting it leaves the theme unchanged.
+
+Platform mode is the default. It shows the game title, cover when available and enabled (`showCover` defaults to true), and a loading indicator. Drive that indicator with the loading hooks and call `ready()` when the game is playable.
 
 Custom mode shows only a plain backdrop in the configured background color with a delayed fallback spinner (or an error message if startup fails). It does not show the cover, title, or platform progress bar. Use the same background color for the in-game loader so the shell fade does not flash.
 
