@@ -5,7 +5,9 @@ description: Use jumby.levels for browser games with levels, stages, chapters, o
 
 # Level progression with Jumby
 
-For any game with levels, stages, chapters, or daily puzzles, set the top-level `"progression": "levels"` in `jumby.config.json` and use `jumby.levels` instead of maintaining a separate progression save. The current CLI schema does not recognize this project marker; it does not configure the SDK at runtime. Use an SDK build with [Jumby SDK PR #6](https://github.com/Jumby-Games/jumby-sdk/pull/6) support and call `jumby.levels.configure({ mode?, levels?, metrics? })` in code before using the progression API. Initialize the SDK before reading or writing progress. The game still owns level content, rules, scoring, and UI.
+For any game with levels, stages, chapters, or daily puzzles, set the top-level `"progression": "levels"` in `jumby.config.json` and use `jumby.levels` instead of maintaining a separate progression save. The CLI with [progression support](https://github.com/Jumby-Games/jumby-cli/pull/5) accepts `"none"` or `"levels"` (the field is optional). With `"levels"` set, `jumby validate` reports the error `SDK_LEVELS_MISSING` if it detects no `jumby.levels` calls in `src/` or the configured build output.
+
+The config flag does not configure the SDK at runtime. Use an SDK build with [Jumby SDK PR #6](https://github.com/Jumby-Games/jumby-sdk/pull/6) support and call `jumby.levels.configure({ mode?, levels?, metrics? })` in code before using the progression API. Initialize the SDK before reading or writing progress. The game still owns level content, rules, scoring, and UI.
 
 ## Choose a mode
 
