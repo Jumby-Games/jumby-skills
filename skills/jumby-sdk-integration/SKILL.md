@@ -55,6 +55,8 @@ For rooms, invites, and host-authoritative gameplay with `jumby.multiplayer`, us
 
 ### Saves and economy
 
+For any level, stage, chapter, or daily-puzzle game, follow `levels` to set `"progression": "levels"` and manage progression with `jumby.levels` instead of custom saves.
+
 - Use `await jumby.save.get(key)` (missing keys return `undefined`), `set(key, value)`, `delete(key)`, and `getAll()`. Save JSON values explicitly. The SDK never monkey-patches `localStorage` or IndexedDB. The cap is 1 MB (1,000,000 gzip bytes per serialized value).
 - Pass `save: { schemaVersion, migrate(value, fromVersion, toVersion) { … } }` in `initialize` when changing formats. The default schema version is 1. Return a JSON-compatible value (or a promise of one); on read the SDK persists migrated values before returning. Don't call the save API from within `migrate`. Preserve formats of other keys the migration doesn't change.
 - Without the full remote save capability set, or if the shell initially reports the save service unavailable, the SDK uses game/player-scoped local storage with an in-memory fallback if browser storage is blocked or full. In-memory data does not survive reload; local data does not sync across devices. Once remote storage is active, failures surface rather than switching stores.
