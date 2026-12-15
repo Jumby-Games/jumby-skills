@@ -27,7 +27,7 @@ description: Create a browser game for Jumby or adapt an existing game to the Ju
    }
    ```
 
-   Use the generated config and keep the installed SDK on the supported v1 range declared there. The config slug does not substitute for the assigned runtime game ID.
+   Use the generated config and keep the installed SDK on the supported v1 range declared there. The config slug does not substitute for the assigned runtime game ID. For any level, stage, chapter, or daily-puzzle game, follow `levels` to set `"progression": "levels"` and use `jumby.levels` instead of custom progression saves.
 
 4. Keep game logic separate from rendering and player-shell communication. For engine details, use `jumby-vanilla-dom-development`, `jumby-react-development`, `jumby-phaser-development`, or `jumby-pixi-development`. The SDK core is engine-agnostic.
 5. Build for the embedded browser player. Bundle assets or use runtime-compatible URLs, and check asset resolution beneath a versioned URL prefix. Do not depend on the parent DOM, auth cookies, or privileged credentials. Fill the available iframe rather than assuming a fixed 16:9 stage. On mobile, use a viewport meta tag, no page scrollbars, touch-friendly controls, and layouts that adapt to portrait, landscape, and fullscreen. Keep interactive UI away from screen edges. The mobile game page hides the normal shell Pause button; provide an in-game pause control if play needs one, and still handle shell pause/resume and mute for ads.
