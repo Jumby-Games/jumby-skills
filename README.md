@@ -1,5 +1,10 @@
 # Jumby Skills
 
+> **Archived / Deprecated:** This repository is no longer maintained. Jumby skills are now served from the hosted catalog via MCP and the Jumby CLI:
+> - **MCP:** Connect to `https://mcp.jumby.games/mcp` and use `list_skills` / `read_skill` ([MCP setup guide](https://docs.jumby.games/mcp/)).
+> - **CLI:** Run `jumby skills list` and `jumby skills read <slug>` ([CLI guide](https://docs.jumby.games/cli/)).
+> - **Docs:** See the [Agent Skills guide](https://docs.jumby.games/agent-skills/).
+
 Jumby skills are Markdown instructions that help coding agents build, polish, validate, and publish browser games. Get the current skills on demand through MCP or the CLI; see the [Agent Skills guide](https://docs.jumby.games/agent-skills/). This repository holds the original public skill pack for browsing or manual installation; it is not a mirror of the hosted catalog. Installing these files does not install the CLI or SDK.
 
 ## Use the hosted skills
